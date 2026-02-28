@@ -1,0 +1,22 @@
+package com.example.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+public class DoctorsController
+{
+	 @Autowired
+	    private Doctors patientsService;
+
+	    @PostMapping("/registration")
+	    public Patients createPatient(@RequestBody Patients patient) {
+	        return patientsService.createPatient(patient);
+	    }
+
+	    @GetMapping("/login")
+	    public Patients login(
+	            @RequestParam String doctorId,
+	            @RequestParam String password) {
+
+	        return patientsService.getByDoctorIdAndPassword(doctorId, password);
+	    }
+}

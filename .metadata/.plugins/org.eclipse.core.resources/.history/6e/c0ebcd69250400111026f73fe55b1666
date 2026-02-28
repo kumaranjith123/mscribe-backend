@@ -1,0 +1,28 @@
+package com.example.controller;
+
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.example.entity.BasicPatientInfo;
+import com.example.service.BasicPatientInfoService;
+
+@RestController
+@RequestMapping("/patients/basic")
+public class BasicPatientInfoController {
+
+    @Autowired
+    private BasicPatientInfoService service;
+
+    @PostMapping
+    public BasicPatientInfo createPatient(@RequestBody BasicPatientInfo patient) {
+        return service.createPatient(patient);
+    }
+
+    @GetMapping
+    public List<Map<String, Object>> getBasicDetails() {
+        return service.getBasicDetails();
+    }
+}

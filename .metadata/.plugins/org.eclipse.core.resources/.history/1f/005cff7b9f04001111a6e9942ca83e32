@@ -1,0 +1,29 @@
+package com.example.controller;
+
+import org.springframework.web.bind.annotation.*;
+
+import com.example.entity.BasicPatientInfo;
+import com.example.service.BasicPatientInfoService;
+
+@RestController
+@RequestMapping("/patients/basic")
+public class BasicPatientInfoController {
+
+    private final BasicPatientInfoService service;
+
+    public BasicPatientInfoController(BasicPatientInfoService service) {
+        this.service = service;
+    }
+
+    // CREATE
+    @PostMapping
+    public BasicPatientInfo create(@RequestBody BasicPatientInfo info) {
+        return service.create(info);
+    }
+
+    // GET BY regId
+    @GetMapping("/{regId}")
+    public BasicPatientInfo getByRegId(@PathVariable("regId") Long regId) {
+        return service.getByRegId(regId);
+    }
+}

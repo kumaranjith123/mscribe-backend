@@ -1,0 +1,23 @@
+@Service
+public class BasicPatientInfoService {
+
+    @Autowired
+    private BasicPatientInfoRepository repository;
+
+    public Map<String, Object> getBasicDetailsById(Long id) {
+
+        Object[] obj = repository.getBasicDetailsById(id);
+
+        if (obj == null || obj.length < 4) {
+            throw new RuntimeException("Patient not found");
+        }
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("name", obj[0]);
+        map.put("gender", obj[1]);
+        map.put("age", obj[2]);
+        map.put("date", obj[3]);
+
+        return map;
+    }
+}

@@ -1,0 +1,40 @@
+package com.example.service;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.entity.BasicPatientInfo;
+import com.example.repository.BasicPatientInfoRepository;
+
+@Service
+public class BasicPatientInfoService {
+
+    @Autowired
+    private BasicPatientInfoRepository repository;
+
+   
+    public BasicPatientInfo createPatient(BasicPatientInfo patient) {
+        return repository.save(patient);
+    }
+
+    public List<Map<String, Object>> getBasicDetails() {
+
+        List<Object[]> results = repository.getBasicDetails();
+        List<Map<String, Object>> response = new ArrayList<>();
+
+        for (Object[] row : results) {
+            Map<String, Object> map = new HashMap<>();
+            map.put("patientName", row[0]);
+            map.put("gender", row[1]);
+            map.put("patientAge", row[2]);
+            map.put("date", row[3]);
+            response.add(map);
+        }
+        return response;
+    }
+}

@@ -1,0 +1,33 @@
+package com.example.service;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.repository.BasicPatientInfoRepository;
+
+@Service
+public class BasicPatientInfoService {
+
+    @Autowired
+    private BasicPatientInfoRepository repository;
+
+    public Map<String, Object> getBasicDetailsById(Long regId) {
+
+        Object[] row = repository.getBasicDetailsById(regId);
+
+        if (row == null || row.length < 4) {
+            throw new RuntimeException("Patient data not found for regId: " + regId);
+        }
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("patientName", row[0]);
+        map.put("gender", row[1]);
+        map.put("patientAge", row[2]);
+        map.put("date", row[3]);
+
+        return map;
+    }
+}
